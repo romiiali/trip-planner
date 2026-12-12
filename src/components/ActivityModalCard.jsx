@@ -8,19 +8,41 @@ import { useTrip } from '../context/useTrip'
 import { ErrorComponent } from './ErrorComponent'
 import { activityCategories, createCard } from '../utils/helpers'
 
+const empty = {
+        title: '',
+        notes: '',
+        duration: '',
+        cost: '',
+        tags: [],
+        }
 
-export const ActivityModalCard = ({dayId, onClose, remTime}) => {
+export const ActivityModalCard = ({dayId,card, onClose, remTime}) => {
     const {state, dispatch} = useTrip()
-    const [inputValues, setInputValues]=useState({title:'', notes:'', duration:'', cost:'', tags:[]})
+    const isEdit = Boolean(card)
+    const [inputValues, setInputValues]=useState(isEdit? {title:card.title, notes:card.notes ?? '', duration:card.duration, cost:card.cost, tags:card.tags??[]} : empty)
     const [errors,setErrors]=useState({})
+
     //i want that when i press submit the inputvalues are sent to the validator and if the errors return back then we display the erorrs if there are no errors then we save dispatch add-card
     const handleSubmit = e =>{
-        // preventDefault, validates, and then saves.
         e.preventDefault()
-        const errs = validate(inputValues, state.budget, remTime)
+        const time = isEdit? remTime+card.duration : remTime
+
+        const errs = validate(inputValues, state.budget, time)
         setErrors(errs)
         if (Object.keys(errs).length > 0) return
-        dispatch({type:'add_card', dayId, card:createCard(inputValues)})
+
+        if(isEdit){
+            dispatch({type:'edit_card',cardId:card.id, changes:{
+                title: inputValues.title.trim(),
+                notes: inputValues.notes,
+                duration: Number(inputValues.duration) || 0,
+                cost: Number(inputValues.cost) || 0,
+                tags: inputValues.tags,
+            }})
+        }else{
+            dispatch({type:'add_card', dayId, card:createCard(inputValues)})
+        }
+
         onClose()
     }
 
@@ -39,17 +61,17 @@ export const ActivityModalCard = ({dayId, onClose, remTime}) => {
         <div>
             <ErrorComponent errors={errors}/>
             <form onSubmit={handleSubmit} className='flex flex-col border-2 border-blue-500 p-2 rounded-2xl bg-green-200 text-blue-600 mb-2 font-semibold'>
-                <label>Activity form</label>
-                <input className='border-2 bg-green-200 text-blue-600 rounded-2xl p-1 mb-2 ' name='title' type='text' placeholder='enter activity title...' value={inputValues.title} onChange={handleChange}/>
+                <label>{isEdit ? 'Edit Activity' :'Add activity'}</label>
+                <input className='input-box ' name='title' type='text' placeholder='enter activity title...' value={inputValues.title} onChange={handleChange}/>
 
-                <label>Notes</label>
-                <textarea className='border-2 bg-green-200 text-blue-600 rounded-2xl p-1 ' name='notes'  type="text" value={inputValues.notes} onChange={handleChange}/>
+                <label htmlFor='act-notes'>Notes</label>
+                <textarea id='act-notes' className='input-box' name='notes'  type="text" value={inputValues.notes} onChange={handleChange}/>
 
-                <label>Duration</label>
-                <input className='border-2 bg-green-200 text-blue-600 rounded-2xl p-1 mb-2 ' name='duration' type='number' value={inputValues.duration} onChange={handleChange}/>
+                <label htmlFor='act-duration'>Duration</label>
+                <input id='act-duration' className='input-box ' name='duration' type='number' value={inputValues.duration} onChange={handleChange}/>
 
-                <label>Cost</label>
-                <input className='border-2 bg-green-200 text-blue-600 rounded-2xl p-1 mb-2 ' name='cost' type='number' value={inputValues.cost} onChange={handleChange}/>
+                <label htmlFor='act-cost'>Cost</label>
+                <input id='act-cost' className='input-box ' name='cost' type='number' value={inputValues.cost} onChange={handleChange}/>
                 <div className='flex flex-row gap-3 '>
                     {activityCategories.map((act)=>(
                         <div key={act} className='highlight-filter'>
@@ -60,7 +82,7 @@ export const ActivityModalCard = ({dayId, onClose, remTime}) => {
                 </div>
                 <div className='flex flex-row gap-3 mt-2 '>
                         <button className=' bg-red-500 rounded-2xl p-2 m-3 font-semibold text-white' type='button' onClick={onClose}>Cancel</button>
-                        <button className=' bg-green-500 rounded-2xl p-2 m-3 font-semibold text-white' type='submit'>Submit activity info</button>
+                        <button className=' bg-green-500 rounded-2xl p-2 m-3 font-semibold text-white' type='submit'>{isEdit ? 'Save Changes' : 'Add Activity'}</button>
                 </div>
             </form>
         </div>

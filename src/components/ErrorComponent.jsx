@@ -10,6 +10,3 @@ export const ErrorComponent = ({errors}) => {
     </div>
   )
 }
-export function errorMsg(msg){
-    return (<div className="error-msg"> {msg} </div>)
-}

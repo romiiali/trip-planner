@@ -1,4 +1,3 @@
-import React from 'react'
 import { Header } from './Header'
 import { ToolBar } from './ToolBar'
 import { ItineraryBoard } from './ItineraryBoard'

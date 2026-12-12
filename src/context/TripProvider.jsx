@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useReducer, useState } from 'react'
+import { useEffect, useMemo, useReducer, useState } from 'react'
 import { initialState, tripReducer } from './tripReducer'
 import { TripContext } from './tripContext'
 import { saveTrip, loadTrip } from '../services/storage'

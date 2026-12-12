@@ -1,4 +1,3 @@
-import React from 'react'
 import { activityCategories } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
 export const ToolBar = () => {

@@ -4,7 +4,7 @@ import { dayTotals, formatDuration, formatMoney } from '../utils/helpers'
 import { verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { useTrip } from '../context/useTrip'
 import { ActivityModalCard } from './ActivityModalCard'
-import { errorMsg } from './ErrorComponent'
+import { errorMsg } from '../utils/helpers'
 import { ConfirmDialouge } from './ConfirmDialouge'
 import { InlineEditor } from './InlineEditor'
 import { useDroppable } from '@dnd-kit/core'
@@ -53,13 +53,15 @@ export const DayColumn = ({day, cards}) => {
             <div className='activity-cards ' ref={setNodeRef}>
                 <SortableContext items={cards.map(c=>c.id)} strategy={verticalListSortingStrategy}>
                     {cards.map((card)=>(
-                    <ActivityCard key={card.id} id={card.id} title={card.title} dayId={day.id} category={card.tags} time={card.duration} cost={card.cost} notes={card.notes} />
+                    <ActivityCard remTime={720-totalTime} key={card.id} id={card.id} title={card.title} dayId={day.id} category={card.tags} time={card.duration} cost={card.cost} notes={card.notes} />
                     ))}
                 </SortableContext>
             <div>
                     <button className='text-gray-500 scale-85' onClick={()=>setShowForm(true)}>+ Add Activity</button>
                 </div>
-                {showForm && <ActivityModalCard dayId={day.id} remTime={720-totalTime} onClose={()=>setShowForm(false)}/>}
+                {showForm &&
+                 (<div onPointerDown={e=>e.stopPropagation()}>
+                    <ActivityModalCard dayId={day.id} remTime={720-totalTime} onClose={()=>setShowForm(false)}/></div>)}
             </div>
             </div>
         </>

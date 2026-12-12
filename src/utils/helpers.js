@@ -50,4 +50,7 @@ export function createCard(cardInfo) {
 
 export const activityCategories = ['Transit','Food','Sightseeing','Hotel']
 
+export function errorMsg(msg){
+    return `<div className="error-msg"> {msg} </div>`
+}
 

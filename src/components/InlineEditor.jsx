@@ -1,6 +1,6 @@
 //edits a days name inline
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 
 export const InlineEditor = ({value,label, onSave}) => {
