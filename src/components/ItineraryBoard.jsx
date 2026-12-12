@@ -1,0 +1,41 @@
+import { DayColumn } from './DayColumn'
+import { useTrip } from '../context/useTrip'
+
+import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
+
+export const ItineraryBoard = () => {
+  const {state,isLoaded,dispatch}=useTrip()
+  const sensors = useSensors(
+    useSensor(PointerSensor,{
+      activationConstraint:{distance:5}
+    })
+  )
+  if(!isLoaded)return<p>Loading....</p>
+
+  const handleDragEnd = (event)=>{
+    const{active,over}=event
+    if(!over)return 
+    const cardId=active.id
+    const sourceDayId = active.data.current?.dayId
+    const destDayId= over.data.current?.dayId || over.id
+
+    if(sourceDayId === destDayId)return
+    dispatch({type:'move_card', cardId, fromDayId: sourceDayId, toDayId: destDayId})
+  }
+
+  return (
+    <div>
+      <button className='sub-info ' onClick={()=>dispatch({type:'add_day', title:'New Day'})}>+ add day </button>
+
+      <DndContext onDragEnd={handleDragEnd} sensors={sensors} collisionDetection={closestCenter} >
+
+        <div className='flex flex-row flex-wrap justify-center '>
+          {state.days.filter((d)=> !d.archived).map((day)=>(
+            <DayColumn key={day.id} day={day} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean)}/>
+          ))}
+        </div>
+
+      </DndContext>
+    </div>
+  )
+}
