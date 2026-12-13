@@ -1,4 +1,4 @@
-import { activityCategories } from '../utils/helpers'
+import { activityCategories, matchFilter } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
 import { useEffect } from 'react'
 import { newDay } from '../context/tripReducer'
@@ -19,10 +19,18 @@ export const ToolBar = ({filters,onChange}) => {
         else if(e.shiftKey && key==='n'){
           e.preventDefault();  mutate({type:'add_day', day : newDay('New Day')})}
       }
-        
+
         window.addEventListener('keydown',onKey)
         return ()=> window.removeEventListener('keydown',onKey)
     },[dispatch,mutate])
+
+  //count the cards the board is showing: cards in non-archived days that match the search/tag filters
+  const numOfActivities = state.days
+    .filter((d)=>!d.archived)
+    .flatMap((d)=>d.cardIds)
+    .map((id)=>state.cards[id])
+    .filter((card)=>card && matchFilter({card, query:filters.q, tag:filters.tag}))
+    .length
 
   //replaces the trip locally (hydrate, not mutate: test data shouldn't be sent to the server)
   const seed = ()=>{
@@ -46,7 +54,7 @@ export const ToolBar = ({filters,onChange}) => {
           <button className='toggle-btn rounded-xl scale-90' type='button' onClick={()=>dispatch({type:'UNDO'})} disabled={!canUndo}>UNDO</button>
           <p className='text-gray-400 scale-70 '>shift+n for a new day || ctrl+z for undo || ctrl/shift + y for redo</p>
         </div>
-        <p className=' subtext '>{Object.keys(state.cards).length} activities</p>
+        <p className=' subtext '>{numOfActivities} activities</p>
     </div>
   )
 }
