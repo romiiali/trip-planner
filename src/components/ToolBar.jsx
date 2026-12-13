@@ -2,6 +2,7 @@ import { activityCategories } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
 import { useEffect } from 'react'
 import { newDay } from '../context/tripReducer'
+import { makeSeedTrip } from '../scripts/seedData'
 
 export const ToolBar = ({filters,onChange}) => {
   const {state,dispatch,mutate,canRedo,canUndo} = useTrip()
@@ -23,6 +24,12 @@ export const ToolBar = ({filters,onChange}) => {
         return ()=> window.removeEventListener('keydown',onKey)
     },[dispatch,mutate])
 
+  //replaces the trip locally (hydrate, not mutate: test data shouldn't be sent to the server)
+  const seed = ()=>{
+    if(!window.confirm('Replace your trip with 1000 test activities?'))return
+    dispatch({type:'hydrate', trip: makeSeedTrip()})
+  }
+
   return (
     <div className='flex flex-col md:flex-row md:flex-wrap md:items-start justify-between gap-2 mt-3.5'>
         <form className=''>
@@ -34,6 +41,7 @@ export const ToolBar = ({filters,onChange}) => {
             <button onClick={(e)=>onChange({...filters, tag:''})} type='button' className='highlight-filter'>Clear tags</button>
         </div>
         <div>
+          <button type='button' className='toggle-btn rounded-xl scale-90' onClick={seed}>Seed 1000</button>
           <button type='button' className='toggle-btn rounded-xl scale-90' onClick={()=>dispatch({type:'REDO'})} disabled={!canRedo}>REDO</button>
           <button className='toggle-btn rounded-xl scale-90' type='button' onClick={()=>dispatch({type:'UNDO'})} disabled={!canUndo}>UNDO</button>
           <p className='text-gray-400 scale-70 '>shift+n for a new day || ctrl+z for undo || ctrl/shift + y for redo</p>

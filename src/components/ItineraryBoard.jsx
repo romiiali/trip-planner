@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { DayColumn } from './DayColumn'
 import { useTrip } from '../context/useTrip'
 
@@ -12,6 +13,12 @@ export const ItineraryBoard = ({filters}) => {
       activationConstraint:{distance:5}
     })
   )
+  //options for each card's "move to" select; only rebuilt when a day is added/renamed/archived,
+  //so editing a card doesn't give every memoized card a new array
+  const optionsKey = state.days.filter(d=>!d.archived).map(d=>d.id+'\u0000'+d.title).join('\u0001')
+  const dayOptions = useMemo(()=>state.days.filter(d=>!d.archived).map(d=>({id:d.id,title:d.title})),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [optionsKey])
   if(!isLoaded)return<p>Loading....</p>
 
   const handleDragEnd = (event)=>{
@@ -34,7 +41,7 @@ export const ItineraryBoard = ({filters}) => {
         {/* small screens: one row that scrolls sideways, md+: wrap like before */}
         <div className='flex flex-row flex-nowrap overflow-x-auto snap-x snap-mandatory md:flex-wrap md:overflow-visible md:justify-center '>
           {state.days.filter((d)=> !d.archived).map((day)=>(
-            <DayColumn key={day.id} day={day} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean).filter((card)=>matchFilter({card,query:filters.q,tag:filters.tag}))}/>
+            <DayColumn key={day.id} day={day} budget={state.budget} dayOptions={dayOptions} mutate={mutate} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean).filter((card)=>matchFilter({card,query:filters.q,tag:filters.tag}))}/>
           ))}
           
         </div>
