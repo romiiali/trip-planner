@@ -69,6 +69,6 @@ export function takeSnapshot (state,action){
     const dayIds = [action.dayId , action.fromDayId, action.toDayId,action.day?.id].filter(Boolean)
     return{
         cards: cardId? {[cardId]:state.cards[cardId]} : {},
-        days : Object.fromEntries(dayIds.map((id)=>[id,state.days.dind((d)=>d.id===id)]))
+        days : Object.fromEntries(dayIds.map((id)=>[id,state.days.find((d)=>d.id===id)]))
     }
 }

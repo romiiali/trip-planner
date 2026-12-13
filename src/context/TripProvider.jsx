@@ -83,6 +83,7 @@ export default function TripProvider ({children}) {
   
   useEffect(()=>{
     const onOnline=()=>flush()
+    flush() // send anything left in the queue from last session
     window.addEventListener('online',onOnline)
     const timer = setInterval(flush,30000)
     return()=>{
@@ -90,7 +91,7 @@ export default function TripProvider ({children}) {
       clearInterval(timer)
     }
   },[flush])
-  const reseolveConflict = useCallback(async(choice)=>{
+  const resolveConflict = useCallback(async(choice)=>{
     if(!conflict)return 
     const {mutation,server}=conflict
     setConflict(null)
@@ -109,7 +110,7 @@ export default function TripProvider ({children}) {
     }
   },[conflict])
   
-  const value = useMemo(()=>({state,dispatch,mutate,isLoaded,history,canRedo,canUndo,toast,setToast,conflict,reseolveConflict}),[state,mutate,isLoaded,canRedo,canUndo,toast,conflict,reseolveConflict])
+  const value = useMemo(()=>({state,dispatch,mutate,isLoaded,history,canRedo,canUndo,toast,setToast,conflict,resolveConflict}),[state,mutate,isLoaded,canRedo,canUndo,toast,conflict,resolveConflict])
   return (
     <TripContext.Provider value={value}>
       {children}

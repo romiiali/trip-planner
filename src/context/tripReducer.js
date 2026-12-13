@@ -41,7 +41,7 @@ export function  tripReducer(state,action) {
         case 'hydrate':
             return action.trip
         case 'add_day':
-            return{...state, days:[...state.days, newDay(action.day)]}
+            return{...state, days:[...state.days, action.day]}
         case 'add_card':{
             const {dayId,card}=action
             return{
@@ -114,7 +114,10 @@ export function  tripReducer(state,action) {
                 else delete cards[id]
             }
             const snapDays=action.snapshot.days
-            const days = state.days.filter((d)=>!(d.id in snapDays || snapDays[d.id]).map((d)=>snapDays[d.id]??d))
+            // drop days that didn't exist before (added), restore the old version of the rest
+            const days = state.days
+                .filter((d)=> !(d.id in snapDays) || snapDays[d.id])
+                .map((d)=> snapDays[d.id] ?? d)
             return {...state, cards, days}
         }
         default:

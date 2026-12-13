@@ -28,6 +28,10 @@ export function withHistory(reducer, limit=1000){
             }
         }
         const newPresent = reducer(historyState.present, action)
+        //rollback fixes the present but keeps history, so undo can't bring the failed change back
+        if(action.type==='rollback'){
+            return {...historyState, present:newPresent}
+        }
         if(non_recorded.has(action.type)){
             return {past:[],present:newPresent,future:[]}
         }
