@@ -12,7 +12,7 @@ import { SortableContext } from '@dnd-kit/sortable'
 
 // we need to add later a prop that passes the state for each day to map over an display it and pass the info of each activty in each day we wil do this using the globalcontext i think
 export const DayColumn = ({day, cards}) => {
-    const{state,dispatch}=useTrip()
+    const{state,dispatch,mutate}=useTrip()
     const {duration:totalTime, cost: totalCost}=dayTotals(cards)
     const [showForm,setShowForm]=useState(false)
     const[pending,setPending]=useState(null)
@@ -22,15 +22,15 @@ export const DayColumn = ({day, cards}) => {
     const overBudget = totalCost > state.budget
     
     const handleDeleteDay = ()=>{
-        dispatch({type:'delete_day', dayId: day.id})
+        mutate({type:'delete_day', dayId: day.id})
         setPending(null)
     }
     const handleArchiveDay = ()=>{
-        dispatch({type:'delete_day', dayId: day.id})
+        mutate({type:'archive_day', dayId: day.id})
         setPending(null)
     }
     const renameDay = (title)=>{
-        dispatch({type:'rename_day', dayId: day.id, title})
+        mutate({type:'rename_day', dayId: day.id, title})
     }
     const {setNodeRef} = useDroppable({id: day.id, data:{dayId:day.id}
     })

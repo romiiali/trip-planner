@@ -14,3 +14,12 @@ export function saveTrip(trip){
         console.error('couldnt save', error)
     }
 }
+
+export const loadQueue = ()=>{
+    try{
+        return JSON.parse(localStorage.getItem('trip-queue'))?? []
+    }catch{
+        return []
+    }
+}
+export const saveQueue = (q)=> localStorage.setItem('trip-queue' , JSON.stringify(q))

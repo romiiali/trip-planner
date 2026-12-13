@@ -1,3 +1,4 @@
+
 //format duration to get from minutes to hours / minutes
 export function formatDuration(time){
     const total = Math.max(0,Math.round(time))
@@ -63,4 +64,11 @@ export function matchFilter({card,query,tag}){
     return textOk && tagOk
 }
 
-
+export function takeSnapshot (state,action){
+    const cardId = action.cardId ?? action.card?.id
+    const dayIds = [action.dayId , action.fromDayId, action.toDayId,action.day?.id].filter(Boolean)
+    return{
+        cards: cardId? {[cardId]:state.cards[cardId]} : {},
+        days : Object.fromEntries(dayIds.map((id)=>[id,state.days.dind((d)=>d.id===id)]))
+    }
+}

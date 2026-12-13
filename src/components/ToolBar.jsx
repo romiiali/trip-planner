@@ -1,9 +1,10 @@
 import { activityCategories } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
 import { useEffect } from 'react'
+import { newDay } from '../context/tripReducer'
 
 export const ToolBar = ({filters,onChange}) => {
-  const {state,dispatch,canRedo,canUndo} = useTrip()
+  const {state,dispatch,mutate,canRedo,canUndo} = useTrip()
 
   useEffect(()=>{
       const onKey = (e)=>{
@@ -15,12 +16,12 @@ export const ToolBar = ({filters,onChange}) => {
         else if(mod && (key==='y' || (key==='z'&& e.shiftKey))){
           e.preventDefault();  dispatch({type:'REDO'})}
         else if(e.shiftKey && key==='n'){
-          e.preventDefault();  dispatch({type:'add_day', title :'New Day'})}
+          e.preventDefault();  mutate({type:'add_day', day : newDay('New Day')})}
       }
         
         window.addEventListener('keydown',onKey)
         return ()=> window.removeEventListener('keydown',onKey)
-    },[dispatch])
+    },[dispatch,mutate])
 
   return (
     <div className='flex flex-row justify-between gap-2 mt-3.5'>

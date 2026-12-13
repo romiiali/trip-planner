@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { ActivityModalCard } from './ActivityModalCard'
 
 export const ActivityCard = ({id,dayId, title,category,time,cost,notes,remTime}) => {
-  const {state,dispatch}=useTrip()
+  const {state,dispatch,mutate}=useTrip()
   const[pending,setPending]=useState(null)
   const [showForm, setShowForm]=useState(null)
 
@@ -19,7 +19,7 @@ export const ActivityCard = ({id,dayId, title,category,time,cost,notes,remTime})
   };
 
   const handleDeleteCard = ()=>{
-        dispatch({type:'delete_card',cardId:id})
+        mutate({type:'delete_card',cardId:id})
         setPending(null)
     }
   return (
@@ -32,7 +32,7 @@ export const ActivityCard = ({id,dayId, title,category,time,cost,notes,remTime})
         onClick={()=>setPending(true)}>remove</button>
 
         <select aria-label={`Move ${title} to`} value={dayId}
-          onChange={e => dispatch({ type: 'move_card', cardId: id, fromDayId: dayId, toDayId: e.target.value })}>
+          onChange={e => mutate({ type: 'move_card', cardId: id, fromDayId: dayId, toDayId: e.target.value })}>
           {state.days.filter(d => !d.archived).map(d => <option key={d.id} value={d.id}>{d.title}</option>)}
         </select>
 

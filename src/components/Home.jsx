@@ -3,6 +3,8 @@ import { ToolBar } from './ToolBar'
 import { ItineraryBoard } from './ItineraryBoard'
 import TripProvider from '../context/TripProvider'
 import { useUrlFilters } from '../context/UrlFilters'
+import { Toast } from './Toast'
+import { ConflictDialouge } from './ConflictDialouge'
 
 export const Home = () => {
   const [filters,setFilters]=useUrlFilters()
@@ -19,6 +21,9 @@ export const Home = () => {
               <ItineraryBoard filters={filters} />
           </div>
       </div>
+      <Toast/>
+      <ConflictDialouge/>
+      
     </TripProvider>
 
   )

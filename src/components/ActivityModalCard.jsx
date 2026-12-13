@@ -17,7 +17,7 @@ const empty = {
         }
 
 export const ActivityModalCard = ({dayId,card, onClose, remTime}) => {
-    const {state, dispatch} = useTrip()
+    const {state, dispatch,mutate} = useTrip()
     const isEdit = Boolean(card)
     const [inputValues, setInputValues]=useState(isEdit? {title:card.title, notes:card.notes ?? '', duration:card.duration, cost:card.cost, tags:card.tags??[]} : empty)
     const [errors,setErrors]=useState({})
@@ -32,7 +32,7 @@ export const ActivityModalCard = ({dayId,card, onClose, remTime}) => {
         if (Object.keys(errs).length > 0) return
 
         if(isEdit){
-            dispatch({type:'edit_card',cardId:card.id, changes:{
+            mutate({type:'edit_card',cardId:card.id, changes:{
                 title: inputValues.title.trim(),
                 notes: inputValues.notes,
                 duration: Number(inputValues.duration) || 0,
@@ -40,7 +40,7 @@ export const ActivityModalCard = ({dayId,card, onClose, remTime}) => {
                 tags: inputValues.tags,
             }})
         }else{
-            dispatch({type:'add_card', dayId, card:createCard(inputValues)})
+            mutate({type:'add_card', dayId, card:createCard(inputValues)})
         }
 
         onClose()

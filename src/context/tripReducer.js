@@ -7,7 +7,7 @@
 
 // }
 
-const newDay = (title)=>({
+export const newDay = (title)=>({
     id: crypto.randomUUID(),
     title,
     cardIds: [],
@@ -41,7 +41,7 @@ export function  tripReducer(state,action) {
         case 'hydrate':
             return action.trip
         case 'add_day':
-            return{...state, days:[...state.days, newDay(action.title)]}
+            return{...state, days:[...state.days, newDay(action.day)]}
         case 'add_card':{
             const {dayId,card}=action
             return{
@@ -106,7 +106,16 @@ export function  tripReducer(state,action) {
                     return d
                 })
             }
-        
+        }
+        case 'rollback':{
+            const cards = {...state.cards}
+            for(const [id,old] of Object.entries(action.snapshot.cards)){
+                if(old)cards[id]=old
+                else delete cards[id]
+            }
+            const snapDays=action.snapshot.days
+            const days = state.days.filter((d)=>!(d.id in snapDays || snapDays[d.id]).map((d)=>snapDays[d.id]??d))
+            return {...state, cards, days}
         }
         default:
             return state
