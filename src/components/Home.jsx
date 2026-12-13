@@ -4,6 +4,7 @@ import { ItineraryBoard } from './ItineraryBoard'
 import TripProvider from '../context/TripProvider'
 
 export const Home = () => {
+  
   return (
     <TripProvider>
       <div className='p-3 m-3 '>

@@ -1,7 +1,27 @@
 import { activityCategories } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
+import { useEffect } from 'react'
+
 export const ToolBar = () => {
-  const {state} = useTrip()
+  const {state,dispatch,canRedo,canUndo} = useTrip()
+
+  useEffect(()=>{
+      const onKey = (e)=>{
+        const tag = e.target.tagName
+        if(tag==='INPUT'||tag==='TEXTAREA'|| tag==='SELECT'||e.target.isContentEditable)return
+        const mod= e.ctrlKey || e.metaKey
+        const key = e.key.toLowerCase()
+        if(mod&&key==='z' && !e.shiftKey){e.preventDefault(); dispatch({type:'UNDO'})}
+        else if(mod && (key==='y' || (key==='z'&& e.shiftKey))){
+          e.preventDefault();  dispatch({type:'REDO'})}
+        else if(e.shiftKey && key==='n'){
+          e.preventDefault();  dispatch({type:'add_day', title :'New Day'})}
+      }
+        
+        window.addEventListener('keydown',onKey)
+        return ()=> window.removeEventListener('keydown',onKey)
+    },[dispatch])
+
   return (
     <div className='flex flex-row justify-between gap-2 mt-3.5'>
         <form className=''>
@@ -11,7 +31,11 @@ export const ToolBar = () => {
         <div className='flex flex-row gap-2 '>
             {activityCategories.map((cat)=>(<p key={cat} className='highlight-filter'>{cat}</p>))}
         </div>
-        
+        <div>
+          <button type='button ' className='toggle-btn rounded-xl scale-90' onClick={()=>dispatch({type:'REDO'})} disabled={!canRedo}>REDO</button>
+          <button className='toggle-btn rounded-xl scale-90' type='button' onClick={()=>dispatch({type:'UNDO'})} disabled={!canUndo}>UNDO</button>
+          <p className='text-gray-400 scale-70 '>shift+n for a new day || ctrl+z for undo || ctrl/shift + y for redo</p>
+        </div>
         <p className=' subtext '>{Object.keys(state.cards).length} activities</p>
     </div>
   )
