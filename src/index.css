@@ -1,40 +1,40 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* dark: classes follow the .dark class on <html> (set by the Header toggle) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-body{
-    @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100
+body {
+  @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100;
 }
-.option{
-    @apply font-semibold text-blue-300
+.option {
+  @apply font-semibold text-blue-300;
 }
-.toggle-btn{
-    @apply text-blue-400 font-semibold shadow-2xl shadow-blue-500 border-2 border-blue-600 p-1 disabled:opacity-40 disabled:cursor-not-allowed
+.toggle-btn {
+  @apply text-blue-700 dark:text-blue-300 font-semibold shadow-2xl shadow-blue-500 border-2 border-blue-600 p-1 disabled:opacity-40 disabled:cursor-not-allowed;
 }
-.highlight-filter{
-   @apply text-gray-600 font-semibold border-2 border-blue-400 p-1 h-min shadow-blue-700 shadow-2xl rounded-3xl aria-pressed:bg-blue-200 dark:text-gray-300 dark:aria-pressed:bg-blue-900
+.highlight-filter {
+  @apply text-gray-600 font-semibold border-2 border-blue-400 p-1 h-min shadow-blue-700 shadow-2xl rounded-3xl aria-pressed:bg-blue-200 dark:text-gray-300 dark:aria-pressed:bg-blue-900;
 }
-.subtext{
-    @apply font-semibold text-blue-500 dark:text-blue-400
+.subtext {
+  @apply font-semibold text-blue-700 dark:text-blue-300;
 }
-.sub-info{
-    @apply p-2 border-2 border-gray-400 rounded-2xl w-max  scale-85 text-gray-500 dark:text-gray-400 dark:border-gray-600
+.sub-info {
+  @apply p-2 border-2 border-gray-400 rounded-2xl w-max  scale-85 text-gray-700 dark:text-gray-300 dark:border-gray-600;
 }
-.activity-cards{
-    @apply flex flex-col flex-wrap  justify-between gap-2.5
+.activity-cards {
+  @apply flex flex-col flex-wrap  justify-between gap-2.5;
 }
-.activity-card{
-    @apply border-2 border-gray-300 flex flex-col flex-wrap justify-between gap-3 p-2 bg-green-100 rounded-2xl mt-2 dark:bg-green-950 dark:border-gray-700
+.activity-card {
+  @apply border-2 border-gray-300 flex flex-col flex-wrap justify-between gap-3 p-2 bg-green-100 rounded-2xl mt-2 dark:bg-green-950 dark:border-gray-700;
 }
-.accent-border{
-    @apply border-2 border-green-600 rounded-2xl
+.accent-border {
+  @apply border-2 border-green-600 rounded-2xl;
 }
-.error-msg{
-    @apply w-max bg-red-400 font-bold text-white p-1.5 rounded-2xl m-2
+.error-msg {
+  @apply w-max bg-red-700 font-bold text-white p-1.5 rounded-2xl m-2;
 }
-.input-box{
-    @apply border-2 bg-green-200 text-blue-600 rounded-2xl p-1 mb-2 dark:bg-green-900 dark:text-blue-200
+.input-box {
+  @apply border-2 bg-green-200 text-blue-800 rounded-2xl p-1 mb-2 dark:bg-green-900 dark:text-blue-200;
 }
 /*
 .gray-border{

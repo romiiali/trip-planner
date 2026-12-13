@@ -1,4 +1,4 @@
-import { useContext } from "react";
-import { TripContext } from "./tripContext";
+import { useContext } from 'react'
+import { TripContext } from './tripContext'
 
-export const useTrip = ()=>useContext(TripContext)
+export const useTrip = () => useContext(TripContext)
