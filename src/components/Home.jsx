@@ -2,9 +2,10 @@ import { Header } from './Header'
 import { ToolBar } from './ToolBar'
 import { ItineraryBoard } from './ItineraryBoard'
 import TripProvider from '../context/TripProvider'
+import { useUrlFilters } from '../context/UrlFilters'
 
 export const Home = () => {
-  
+  const [filters,setFilters]=useUrlFilters()
   return (
     <TripProvider>
       <div className='p-3 m-3 '>
@@ -12,10 +13,10 @@ export const Home = () => {
             <Header/>
           </div>
           <div>
-            <ToolBar/>
+            <ToolBar filters={filters} onChange={setFilters}/>
           </div>
           <div>
-              <ItineraryBoard/>
+              <ItineraryBoard filters={filters} />
           </div>
       </div>
     </TripProvider>

@@ -44,10 +44,10 @@ export const DayColumn = ({day, cards}) => {
                     onClick={()=>setPending(true)}>Remove day</button>
                 </div>
                 {pending && <ConfirmDialouge msg={'Are you sure you want to delete/archive this day?'} onConfirm={handleDeleteDay} onArchive={handleArchiveDay} onCancel={()=>setPending(null)}/> }
-            <div className='mt-2 sub-info '>
+            <div className='mt-2 sub-info justify-items-center'>
                 <h3>total time : {formatDuration(totalTime)} | total cost : {formatMoney(totalCost,'le')} </h3>
-                {overpacked && <p role='alert'>{errorMsg('You are over 12hr Time limit ')}</p>}
-                {overBudget && <p role='alert'>{errorMsg('You are over budget')}</p> }
+                {overpacked && <p role='alert' className='error-msg'>{errorMsg('You are over 12hr Time limit ')}</p>}
+                {overBudget && <p role='alert' className='error-msg'>{errorMsg('You are over budget')}</p> }
             </div>
             <br/>
             <div className='activity-cards ' ref={setNodeRef}>

@@ -2,8 +2,9 @@ import { DayColumn } from './DayColumn'
 import { useTrip } from '../context/useTrip'
 
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
+import { matchFilter } from '../utils/helpers'
 
-export const ItineraryBoard = () => {
+export const ItineraryBoard = ({filters}) => {
   const {state,isLoaded,dispatch}=useTrip()
   const sensors = useSensors(
     useSensor(PointerSensor,{
@@ -31,10 +32,10 @@ export const ItineraryBoard = () => {
 
         <div className='flex flex-row flex-wrap justify-center '>
           {state.days.filter((d)=> !d.archived).map((day)=>(
-            <DayColumn key={day.id} day={day} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean)}/>
+            <DayColumn key={day.id} day={day} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean).filter((card)=>matchFilter({card,query:filters.q,tag:filters.tag}))}/>
           ))}
+          
         </div>
-
       </DndContext>
     </div>
   )

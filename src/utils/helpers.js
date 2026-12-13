@@ -51,6 +51,16 @@ export function createCard(cardInfo) {
 export const activityCategories = ['Transit','Food','Sightseeing','Hotel']
 
 export function errorMsg(msg){
-    return `<div className="error-msg"> {msg} </div>`
+    return (` ${msg} `)
 }
+
+//we need a filter that sees is a card has the inputed tags or search text input
+
+export function matchFilter({card,query,tag}){
+    const text = query.trim().toLowerCase()
+    const textOk= !text || card.title.toLowerCase().includes(text)||card.notes.toLowerCase().includes(text)
+    const tagOk = !tag || card.tags.includes(tag)
+    return textOk && tagOk
+}
+
 

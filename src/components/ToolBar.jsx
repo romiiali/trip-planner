@@ -2,7 +2,7 @@ import { activityCategories } from '../utils/helpers'
 import { useTrip } from '../context/useTrip'
 import { useEffect } from 'react'
 
-export const ToolBar = () => {
+export const ToolBar = ({filters,onChange}) => {
   const {state,dispatch,canRedo,canUndo} = useTrip()
 
   useEffect(()=>{
@@ -25,14 +25,15 @@ export const ToolBar = () => {
   return (
     <div className='flex flex-row justify-between gap-2 mt-3.5'>
         <form className=''>
-            <label htmlFor='search-activities' className='subtext p-2 '>Search Activities</label>
-            <input placeholder='search...' className=' border-2 border-gray-500 ' type='search' name='search-activities' id='search-activities'/>
+            <label htmlFor='search-activities' className='subtext p-2 ' >Search Activities</label>
+            <input placeholder='search...' className=' border-2 border-gray-500 ' type='search' name='search-activities' id='search-activities' value={filters.q} onChange={(e)=>onChange({...filters, q:e.target.value})}/>
         </form>
         <div className='flex flex-row gap-2 '>
-            {activityCategories.map((cat)=>(<p key={cat} className='highlight-filter'>{cat}</p>))}
+            {activityCategories.map((cat)=>(<button type='button' onClick={(e)=>onChange({...filters, tag:filters.tag===cat?'':cat})} aria-pressed={filters.tag === cat} key={cat} className='highlight-filter'>{cat}</button>))}
+            <button onClick={(e)=>onChange({...filters, tag:''})} type='button' className='highlight-filter'>Clear tags</button>
         </div>
         <div>
-          <button type='button ' className='toggle-btn rounded-xl scale-90' onClick={()=>dispatch({type:'REDO'})} disabled={!canRedo}>REDO</button>
+          <button type='button' className='toggle-btn rounded-xl scale-90' onClick={()=>dispatch({type:'REDO'})} disabled={!canRedo}>REDO</button>
           <button className='toggle-btn rounded-xl scale-90' type='button' onClick={()=>dispatch({type:'UNDO'})} disabled={!canUndo}>UNDO</button>
           <p className='text-gray-400 scale-70 '>shift+n for a new day || ctrl+z for undo || ctrl/shift + y for redo</p>
         </div>
