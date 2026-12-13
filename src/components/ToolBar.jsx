@@ -24,12 +24,12 @@ export const ToolBar = ({filters,onChange}) => {
     },[dispatch,mutate])
 
   return (
-    <div className='flex flex-row justify-between gap-2 mt-3.5'>
+    <div className='flex flex-col md:flex-row md:flex-wrap md:items-start justify-between gap-2 mt-3.5'>
         <form className=''>
             <label htmlFor='search-activities' className='subtext p-2 ' >Search Activities</label>
-            <input placeholder='search...' className=' border-2 border-gray-500 ' type='search' name='search-activities' id='search-activities' value={filters.q} onChange={(e)=>onChange({...filters, q:e.target.value})}/>
+            <input placeholder='search...' className=' border-2 border-gray-500 rounded dark:bg-gray-800' type='search' name='search-activities' id='search-activities' value={filters.q} onChange={(e)=>onChange({...filters, q:e.target.value})}/>
         </form>
-        <div className='flex flex-row gap-2 '>
+        <div className='flex flex-row flex-wrap gap-2 '>
             {activityCategories.map((cat)=>(<button type='button' onClick={(e)=>onChange({...filters, tag:filters.tag===cat?'':cat})} aria-pressed={filters.tag === cat} key={cat} className='highlight-filter'>{cat}</button>))}
             <button onClick={(e)=>onChange({...filters, tag:''})} type='button' className='highlight-filter'>Clear tags</button>
         </div>

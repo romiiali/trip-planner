@@ -31,7 +31,8 @@ export const ItineraryBoard = ({filters}) => {
 
       <DndContext onDragEnd={handleDragEnd} sensors={sensors} collisionDetection={closestCenter} >
 
-        <div className='flex flex-row flex-wrap justify-center '>
+        {/* small screens: one row that scrolls sideways, md+: wrap like before */}
+        <div className='flex flex-row flex-nowrap overflow-x-auto snap-x snap-mandatory md:flex-wrap md:overflow-visible md:justify-center '>
           {state.days.filter((d)=> !d.archived).map((day)=>(
             <DayColumn key={day.id} day={day} cards={day.cardIds.map((id)=>state.cards[id]).filter(Boolean).filter((card)=>matchFilter({card,query:filters.q,tag:filters.tag}))}/>
           ))}

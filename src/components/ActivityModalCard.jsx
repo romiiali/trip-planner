@@ -60,7 +60,7 @@ export const ActivityModalCard = ({dayId,card, onClose, remTime}) => {
     return (
         <div>
             <ErrorComponent errors={errors}/>
-            <form onSubmit={handleSubmit} className='flex flex-col border-2 border-blue-500 p-2 rounded-2xl bg-green-200 text-blue-600 mb-2 font-semibold'>
+            <form onSubmit={handleSubmit} className='flex flex-col border-2 border-blue-500 p-2 rounded-2xl bg-green-200 text-blue-600 dark:bg-green-950 dark:text-blue-300 mb-2 font-semibold'>
                 <label>{isEdit ? 'Edit Activity' :'Add activity'}</label>
                 <input className='input-box ' name='title' type='text' placeholder='enter activity title...' value={inputValues.title} onChange={handleChange}/>
 

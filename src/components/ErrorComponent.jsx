@@ -4,8 +4,8 @@ export const ErrorComponent = ({errors}) => {
   return (
     <div role='alert'>
         {Object.entries(errors).map(([key,value])=>(
-          <div className="error-msg">
-            <p key={key}>{value} !!</p>
+          <div key={key} className="error-msg">
+            <p>{value} !!</p>
           </div>))}
     </div>
   )

@@ -36,7 +36,7 @@ export const DayColumn = ({day, cards}) => {
     })
     return (
         <>
-            <div className='accent-border m-4 p-3'>
+            <div className='accent-border m-2 md:m-4 p-3 shrink-0 w-[85vw] snap-center md:w-auto md:shrink'>
                 <div className='flex flex-row justify-between'>
                     
                     <h1 className=' subtext text-2xl '> <InlineEditor label="day title" value={day.title} onSave={renameDay}/> </h1>

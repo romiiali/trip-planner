@@ -13,7 +13,7 @@ export const Toast = () => {
   return (
     <div role='status' className="fixed bottom-4 right-4 bg-red-500 text-white p-3 rounded-xl shadow-lg">
         {toast}
-        <button onClick={()=>setToast(null)} aria-label='Dismiss'>x</button>
+        <button className='ml-3 font-bold' onClick={()=>setToast(null)} aria-label='Dismiss'>x</button>
     </div>
   )
 }
